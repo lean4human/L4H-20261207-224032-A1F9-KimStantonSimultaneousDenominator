@@ -24,6 +24,30 @@
           "value": "该恒等式给出了各因子所需幂次的显式上界，使基本超几何级数同时移位后所得商的每个系数在清除分母后均为整系数多项式。"
         }
       },
+      "review": {
+        "boundary_cases": "The finite factorial for r=0 is 1, the quotient constant coefficient is 1, and n=0 gives D₀=1−c and P₀=1. The product includes k=n and k=0 at all n.",
+        "correspondence": {
+          "conclusion": "Line 20 asserts the prescribed denominator identity for a polynomial witness with integer coefficients for each n≥0.",
+          "correspondence": "The PDF, the HTML Conjecture 8.3 anchor, the frozen README and the actual Lean bytes agree. The two displays fix the shifts, normalization, index range, factors, exponents and coefficient ring.",
+          "definitions": "Target.lean lines 4–19 give the integer polynomial ring and fraction field, the finite q-shifted factorial, both lower factors of ₂φ₁, the coefficient of the simultaneous-shift quotient, and the product D_n.",
+          "hypotheses": "The universal identity is interpreted with independent indeterminates and formal power series. This accounts for all needed nonvanishing from the definitions.",
+          "reviewer": "site-review-VoAXnvENKJaIxTdqGJR6KAIqeWF9Yw2FfcVU3sHAHQ4",
+          "scope": "This is the complete Conjecture 8.3 in arXiv v3. The adjacent Conjecture 8.4 and sharpness or positivity questions have different mathematical requirements.",
+          "source_statement": "At arXiv:2105.10096v3, §8, Conjecture 8.3, p. 22, Kim and Stanton write “Let” followed by \\sum_{n\\geq 0}\\gamma_{n}(a,b,c)z^{n}=\\frac{{}_{2}\\phi_{1}\\left(aq,bq;cq;q,z\\right)}{{}_{2}\\phi_{1}\\left(a,b;c;q,z\\right)}. and “Then” followed by \\frac{\\gamma_{n}(a,b,c)}{1-c}=\\frac{P_{n}(a,b,c)}{\\prod_{k=0}^{n}(1-cq^{k})^{\\left\\lfloor\\frac{n+1}{k+1}\\right\\rfloor}}, and “for some polynomial \\(P_{n}(a,b,c)\\) in \\(a,b,c,q\\) with integer coefficients.”"
+        },
+        "dependencies": "The source uses standard ₂φ₁ notation as stated in §1 and instantiated by DLMF 17.2.1 and 17.4.1. The frozen target uses Mathlib only. The separate solution references a fixed upstream module.",
+        "domains": "Indices n,r,k,j are natural numbers and the indeterminates generate ℤ[a,b,c,q]. Scalar arithmetic is in its fraction field K and series arithmetic is in K[[z]].",
+        "evidence": {
+          "audit_sha256": "e04a54c34f84a0a6918c19dc342deeb3775655f8a463f94e0439456c0a9c7c20",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c0ad493e224ef1bd97ecf003e0d57a59484fd56f5d0213bdb8ffe5974a9b7e3"
+        },
+        "nonvacuity": "Every required scalar denominator is a product of nonzero polynomials in the independent indeterminates: 1−cq^j, 1−cq^(j+1) and 1−q^(j+1), with j≥0. The inverted power series has constant coefficient 1.",
+        "preparer": "site-publication-58409c523ee3010f5fe9ed2c9c1d06f32366b8dc",
+        "reviewer": "site-review-VoAXnvENKJaIxTdqGJR6KAIqeWF9Yw2FfcVU3sHAHQ4",
+        "source_sha256": "287ca63f081f4492c72f623d01c20c2fa736c90cf60be58cd999e52f72f84663",
+        "target_digest": "166eeaf6699842ad4ecae29765846fa66d6b80f4ff59084520e234b50e923599"
+      },
       "source": {
         "authors": [
           "Jang Soo Kim",
@@ -35,7 +59,7 @@
         "revision": "58409c523ee3010f5fe9ed2c9c1d06f32366b8dc",
         "sha256": "287ca63f081f4492c72f623d01c20c2fa736c90cf60be58cd999e52f72f84663"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "166eeaf6699842ad4ecae29765846fa66d6b80f4ff59084520e234b50e923599"
     }
   }

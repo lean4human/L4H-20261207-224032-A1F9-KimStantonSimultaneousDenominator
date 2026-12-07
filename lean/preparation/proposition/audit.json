@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singular numerical specializations are outside the fraction-field identity.",
+      "clause": "coefficient-domain",
+      "conclusion": "The target can express a fraction-field identity while keeping the witness in the integer polynomial ring.",
+      "definitions": "MvPolynomial (Fin 4) ℤ is the integer polynomial ring in four variables. Indices 0, 1, 2 and 3 represent a, b, c and q in their fraction field.",
+      "dependencies": "Mathlib multivariate polynomial rings, fraction rings and their canonical algebra map.",
+      "hypotheses": "The independent indeterminates realize the paper's identity of rational functions with polynomial numerator in a,b,c,q.",
+      "nonvacuity": "The algebra map from the integral domain R into its fraction field is injective. Each denominator factor is the image of a polynomial with distinct monomials.",
+      "quantifiers": "The four polynomial generators are fixed as symbols. The conjecture quantifies over coefficient indices.",
+      "scope_and_credit": "Kim and Stanton specify the coefficient ring by writing “for some polynomial \\(P_{n}(a,b,c)\\) in \\(a,b,c,q\\) with integer coefficients.” on p. 22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r = 0 gives the empty product 1. At r = 1 the only factor is 1−u.",
+      "clause": "q-shifted-factorial",
+      "conclusion": "The helper supplies the finite products in the coefficients of the standard basic hypergeometric series.",
+      "definitions": "Finset.range r and prod give (u;v)_r = ∏_{j=0}^{r−1}(1−u v^j).",
+      "dependencies": "DLMF 17.2.1 documents the finite product and Mathlib provides Finset.range and prod.",
+      "hypotheses": "The helper is polynomial in its arguments. Here v is instantiated with q.",
+      "nonvacuity": "The lower products used in the conjecture have factors 1−cq^j, 1−cq^(j+1), or 1−q^(j+1), all nonzero in K.",
+      "quantifiers": "r is any natural number, with j ranging over exactly 0 through r−1.",
+      "scope_and_credit": "Section 1 of the paper states “We use the standard notations for both hypergeometric series and basic hypergeometric series [14].” The finite-product convention supplies that notation for Conjecture 8.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r=0 all four finite products are 1, so both series in the conjecture have constant coefficient 1.",
+      "clause": "basic-hypergeometric-series",
+      "conclusion": "F is exactly the standard ₂φ₁ series as a formal series in z over K.",
+      "definitions": "At degree r, the numerator is (A;Q)_r (B;Q)_r and the denominator is (C;Q)_r (Q;Q)_r. In DLMF 17.4.1 the extra sign and q-power factor is raised to 1−1 = 0 for ₂φ₁.",
+      "dependencies": "DLMF 17.4.1 and Mathlib PowerSeries.mk and field division.",
+      "hypotheses": "The formal variable is the power-series degree. In the uses here Q=q and C is c or cq.",
+      "nonvacuity": "The product (q;q)_r starts with 1−q when r>0 and never includes 1−q^0. The independent c and q also keep both lower C-products nonzero.",
+      "quantifiers": "PowerSeries.mk takes one coefficient for each r : ℕ.",
+      "scope_and_credit": "This expands the standard notation used in the two ₂φ₁ occurrences in Kim and Stanton's displayed quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product has constant coefficient 1 and hence gamma 0 = 1.",
+      "clause": "quotient-coefficients",
+      "conclusion": "The numerator shifts all three parameters to aq, bq, cq and keeps base q. The denominator uses a,b,c and base q.",
+      "definitions": "PowerSeries.coeff n selects [z^n]. Multiplying by the unit inverse of F a b c q realizes the displayed quotient.",
+      "dependencies": "Mathlib PowerSeries.coeff, series multiplication and inversion.",
+      "hypotheses": "The denominator series has constant coefficient 1, so it is invertible in K[[z]].",
+      "nonvacuity": "The constant coefficient of the denominator determines a genuine power-series inverse.",
+      "quantifiers": "gamma takes every n : ℕ, as in the source sum over n ≥ 0.",
+      "scope_and_credit": "Conjecture 8.3 starts with “Let” and the display \\sum_{n\\geq 0}\\gamma_{n}(a,b,c)z^{n}=\\frac{{}_{2}\\phi_{1}\\left(aq,bq;cq;q,z\\right)}{{}_{2}\\phi_{1}\\left(a,b;c;q,z\\right)}. The formula in 8.4 keeps b unshifted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the two endpoint indices coincide and the product has one factor with exponent 1, giving D₀=1−c.",
+      "clause": "prescribed-denominator",
+      "conclusion": "D is the prescribed product of powers, including (1−c)^(n+1) and the final factor 1−cq^n with exponent 1 when n>0.",
+      "definitions": "The factor is 1−c q^k. Since k+1 is positive, natural-number division (n+1)/(k+1) computes the required floor.",
+      "dependencies": "Mathlib finite products, natural-number division and exponentiation.",
+      "hypotheses": "The factor for each k is nonzero in the formal fraction field.",
+      "nonvacuity": "Each factor differs from zero as a polynomial and the fraction field has no zero divisors, so D_n is nonzero.",
+      "quantifiers": "For every n : ℕ, Finset.range (n + 1) includes exactly k=0,…,n.",
+      "scope_and_credit": "The exact denominator appears in the display after “Then” in Conjecture 8.3: \\frac{\\gamma_{n}(a,b,c)}{1-c}=\\frac{P_{n}(a,b,c)}{\\prod_{k=0}^{n}(1-cq^{k})^{\\left\\lfloor\\frac{n+1}{k+1}\\right\\rfloor}},",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "P₀ = 1 satisfies the degree-zero statement.",
+      "clause": "universal-index-and-integral-witness",
+      "conclusion": "For each n the normalized coefficient has the polynomial numerator asserted in the source.",
+      "definitions": "P : R is an integer-coefficient polynomial in the four indeterminates. algebraMap R K embeds it into K in the equality.",
+      "dependencies": "The source's range n≥0 and its witness description determine the Lean binders.",
+      "hypotheses": "The two quantities being divided by are nonzero in K by independence of the generators.",
+      "nonvacuity": "The witness must be integral with respect to all four indeterminates. It cannot be chosen from arbitrary elements of the fraction field.",
+      "quantifiers": "The unrestricted ∀ n : ℕ includes n=0. The existential P is inside that quantifier and may depend on n.",
+      "scope_and_credit": "The source uses the notation P_n(a,b,c) but spells out the q dependence: “for some polynomial \\(P_{n}(a,b,c)\\) in \\(a,b,c,q\\) with integer coefficients.”",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the identity with P₀=1 reads 1/(1−c)=1/(1−c).",
+      "clause": "rational-identity",
+      "conclusion": "The equality is gamma n divided by 1−c equal to the image of P divided by D n, in the direction and normalization of the paper.",
+      "definitions": "Both divisions are in K. The left side divides the coefficient by the extra factor 1−c.",
+      "dependencies": "The actual frozen Lean target, its prior definitions and the two p. 22 displays.",
+      "hypotheses": "Both 1−c and D_n are nonzero in K, so multiplication by D_n gives the equivalent integral numerator condition.",
+      "nonvacuity": "The stated equality is a genuine rational identity with no division-by-zero collapse.",
+      "quantifiers": "The same n determines gamma n, D n and the existential witness.",
+      "scope_and_credit": "Existence with the prescribed denominator is the full source claim. Numerator positivity and denominator minimality are outside its scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c0ad493e224ef1bd97ecf003e0d57a59484fd56f5d0213bdb8ffe5974a9b7e3",
+  "repository": "lean4human/L4H-20261207-224032-A1F9-KimStantonSimultaneousDenominator",
+  "reviewer_operation": "site-review-VoAXnvENKJaIxTdqGJR6KAIqeWF9Yw2FfcVU3sHAHQ4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I opened arXiv:2105.10096v3 in PDF and HTML. The Conjecture 8.3 anchor is S8.Thmthm3. Its two displayed equations and ensuing witness clause give the entire claim. The frozen manuscript transcribes these and expands the standard series notation. I matched the actual GitHub Target.lean to each of those clauses, including all shifts, lower series factors, floor exponents, the integral witness, and the degree-zero case. The next conjecture changes the upper parameter b and belongs to a separate entry.",
+  "source_digest": "287ca63f081f4492c72f623d01c20c2fa736c90cf60be58cd999e52f72f84663",
+  "target_id": "proposition"
+}
