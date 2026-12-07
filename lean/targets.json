@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-224032-A1F9-KimStantonSimultaneousDenominator",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the coefficients of the quotient with simultaneous shifts by the formal identity\n\n$$\\sum_{n\\ge 0}\\gamma_n(a,b,c)z^n=\\frac{F(aq,bq;cq;q,z)}{F(a,b;c;q,z)}.$$\n\nFor every integer $n\\ge 0$, show that there exists a polynomial $P_n\\in\\mathbb Z[a,b,c,q]$ satisfying\n\n$$\\frac{\\gamma_n(a,b,c)}{1-c}=\\frac{P_n(a,b,c,q)}{D_n},\\qquad D_n=\\prod_{k=0}^{n}(1-cq^k)^{\\left\\lfloor\\frac{n+1}{k+1}\\right\\rfloor}.$$",
+          "title": "Kim–Stanton Conjecture 8.3 on denominators for simultaneous parameter shifts",
+          "value": "The identity gives an explicit bound on the powers of the factors that suffice to clear denominators integrally in every coefficient of the simultaneously shifted basic hypergeometric quotient."
+        },
+        "zh": {
+          "statement": "按下式定义参数同时移位所得级数商的系数：\n\n$$\\sum_{n\\ge 0}\\gamma_n(a,b,c)z^n=\\frac{F(aq,bq;cq;q,z)}{F(a,b;c;q,z)}.$$\n\n证明对每个整数 $n\\ge 0$，存在多项式 $P_n\\in\\mathbb Z[a,b,c,q]$ 满足\n\n$$\\frac{\\gamma_n(a,b,c)}{1-c}=\\frac{P_n(a,b,c,q)}{D_n},\\qquad D_n=\\prod_{k=0}^{n}(1-cq^k)^{\\left\\lfloor\\frac{n+1}{k+1}\\right\\rfloor}.$$",
+          "title": "Kim–Stanton 猜想 8.3：参数同时移位后的分母",
+          "value": "该恒等式给出了各因子所需幂次的显式上界，使基本超几何级数同时移位后所得商的每个系数在清除分母后均为整系数多项式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jang Soo Kim",
+          "Dennis Stanton"
+        ],
+        "locator": "arXiv:2105.10096v3, §8, Conjecture 8.3, p. 22",
+        "path": "README.md",
+        "prior_credit": "Jang Soo Kim and Dennis Stanton proposed the conjecture. TrureTuring’s KimStantonSimultaneousDenominator.result proves the denominator identity for every coefficient index in the formal fraction-field setting. The shared proof core credits Jonathan Conrad, Paula Muermann and Maryna Viazovska for the finite q-Pochhammer convention specialized from LeanPool.",
+        "revision": "58409c523ee3010f5fe9ed2c9c1d06f32366b8dc",
+        "sha256": "287ca63f081f4492c72f623d01c20c2fa736c90cf60be58cd999e52f72f84663"
+      },
+      "state": "preparing",
+      "target_digest": "166eeaf6699842ad4ecae29765846fa66d6b80f4ff59084520e234b50e923599"
+    }
+  }
 }
