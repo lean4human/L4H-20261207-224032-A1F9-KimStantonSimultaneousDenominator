@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a,b,c,q$ be independent indeterminates, put $R=\\mathbb Z[a,b,c,q]$ and let $K=\\operatorname{Frac}(R)$. The series and their quotient are formal power series in $z$ over $K$. Use the standard basic hypergeometric series",
+      "id": "coefficient-domain",
+      "lean_fragment": "let R := MvPolynomial (Fin 4) ℤ\nlet K := FractionRing R\nlet a : K := algebraMap R K (MvPolynomial.X 0)\nlet b : K := algebraMap R K (MvPolynomial.X 1)\nlet c : K := algebraMap R K (MvPolynomial.X 2)\nlet q : K := algebraMap R K (MvPolynomial.X 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F(A,B;C;q,z)={}_2\\phi_1(A,B;C;q,z)=\\sum_{r\\ge 0}\\frac{(A;q)_r(B;q)_r}{(C;q)_r(q;q)_r}z^r,\\qquad (u;q)_r=\\prod_{j=0}^{r-1}(1-uq^j).$$",
+      "id": "q-shifted-factorial",
+      "lean_fragment": "let qShiftedFactorial (u v : K) (r : ℕ) : K :=\n  (Finset.range r).prod (fun j => 1 - u * v ^ j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F(A,B;C;q,z)={}_2\\phi_1(A,B;C;q,z)=\\sum_{r\\ge 0}\\frac{(A;q)_r(B;q)_r}{(C;q)_r(q;q)_r}z^r,\\qquad (u;q)_r=\\prod_{j=0}^{r-1}(1-uq^j).$$",
+      "id": "basic-hypergeometric-series",
+      "lean_fragment": "let F (A B C Q : K) : PowerSeries K :=\n  PowerSeries.mk (fun r : ℕ =>\n    qShiftedFactorial A Q r * qShiftedFactorial B Q r /\n      (qShiftedFactorial C Q r * qShiftedFactorial Q Q r))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{n\\ge 0}\\gamma_n(a,b,c)z^n=\\frac{F(aq,bq;cq;q,z)}{F(a,b;c;q,z)}.$$",
+      "id": "quotient-coefficients",
+      "lean_fragment": "let gamma (n : ℕ) : K :=\n  PowerSeries.coeff n (F (a * q) (b * q) (c * q) q * (F a b c q)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\frac{\\gamma_n(a,b,c)}{1-c}=\\frac{P_n(a,b,c,q)}{D_n},\\qquad D_n=\\prod_{k=0}^{n}(1-cq^k)^{\\left\\lfloor\\frac{n+1}{k+1}\\right\\rfloor}.$$",
+      "id": "prescribed-denominator",
+      "lean_fragment": "let D (n : ℕ) : K :=\n  (Finset.range (n + 1)).prod (fun k => (1 - c * q ^ k) ^ ((n + 1) / (k + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 0$, show that there exists a polynomial $P_n\\in\\mathbb Z[a,b,c,q]$ satisfying",
+      "id": "universal-index-and-integral-witness",
+      "lean_fragment": "∀ n : ℕ, ∃ P : R, gamma n / (1 - c) = algebraMap R K P / D n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\frac{\\gamma_n(a,b,c)}{1-c}=\\frac{P_n(a,b,c,q)}{D_n},\\qquad D_n=\\prod_{k=0}^{n}(1-cq^k)^{\\left\\lfloor\\frac{n+1}{k+1}\\right\\rfloor}.$$",
+      "id": "rational-identity",
+      "lean_fragment": "∀ n : ℕ, ∃ P : R, gamma n / (1 - c) = algebraMap R K P / D n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-58409c523ee3010f5fe9ed2c9c1d06f32366b8dc",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition specifies the formal quotient and the displayed floor-product denominator for every nonnegative index, with an integral polynomial numerator.",
+      "credit": "Jang Soo Kim and Dennis Stanton posed Conjecture 8.3 in Three families of q-Lommel polynomials, arXiv:2105.10096v3, §8, p. 22. The fixed TrureTuring declaration KimStantonSimultaneousDenominator.result addresses the same proposition. The proof core identifies the finite q-Pochhammer convention it specialized from Jonathan Conrad, Paula Muermann and Maryna Viazovska's LeanPool work.",
+      "motivation": "Section 8 asks for a denominator bound for coefficients of a basic hypergeometric quotient with simultaneous parameter shifts.",
+      "statement": "Define the coefficients of the quotient with simultaneous shifts by the formal identity\n\n$$\\sum_{n\\ge 0}\\gamma_n(a,b,c)z^n=\\frac{F(aq,bq;cq;q,z)}{F(a,b;c;q,z)}.$$\n\nFor every integer $n\\ge 0$, show that there exists a polynomial $P_n\\in\\mathbb Z[a,b,c,q]$ satisfying\n\n$$\\frac{\\gamma_n(a,b,c)}{1-c}=\\frac{P_n(a,b,c,q)}{D_n},\\qquad D_n=\\prod_{k=0}^{n}(1-cq^k)^{\\left\\lfloor\\frac{n+1}{k+1}\\right\\rfloor}.$$",
+      "title": "Kim–Stanton Conjecture 8.3 on denominators for simultaneous parameter shifts"
+    },
+    "zh": {
+      "contribution": "Lean 命题给出形式幂级数商和原文带下取整指数的分母乘积，并要求每个非负指标都存在整系数多项式分子。",
+      "credit": "Jang Soo Kim 和 Dennis Stanton 在 arXiv:2105.10096v3 第 8 节第 22 页提出猜想 8.3。固定的 TrureTuring 声明 KimStantonSimultaneousDenominator.result 针对同一命题。证明核心标明有限 q-Pochhammer 约定取自 Jonathan Conrad、Paula Muermann 和 Maryna Viazovska 的 LeanPool 工作。",
+      "motivation": "论文第 8 节询问三个参数同时移位后，基本超几何级数商的系数有怎样的分母界。",
+      "statement": "按下式定义参数同时移位所得级数商的系数：\n\n$$\\sum_{n\\ge 0}\\gamma_n(a,b,c)z^n=\\frac{F(aq,bq;cq;q,z)}{F(a,b;c;q,z)}.$$\n\n证明对每个整数 $n\\ge 0$，存在多项式 $P_n\\in\\mathbb Z[a,b,c,q]$ 满足\n\n$$\\frac{\\gamma_n(a,b,c)}{1-c}=\\frac{P_n(a,b,c,q)}{D_n},\\qquad D_n=\\prod_{k=0}^{n}(1-cq^k)^{\\left\\lfloor\\frac{n+1}{k+1}\\right\\rfloor}.$$",
+      "title": "Kim–Stanton 猜想 8.3：参数同时移位后的分母"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-224032-A1F9-KimStantonSimultaneousDenominator",
+  "review_scope": {
+    "boundary_cases": "The finite factorial for r=0 is 1, the quotient constant coefficient is 1, and n=0 gives D₀=1−c and P₀=1. The product includes k=n and k=0 at all n.",
+    "correspondence": {
+      "conclusion": "Line 20 asserts the prescribed denominator identity for a polynomial witness with integer coefficients for each n≥0.",
+      "correspondence": "The PDF, the HTML Conjecture 8.3 anchor, the frozen README and the actual Lean bytes agree. The two displays fix the shifts, normalization, index range, factors, exponents and coefficient ring.",
+      "definitions": "Target.lean lines 4–19 give the integer polynomial ring and fraction field, the finite q-shifted factorial, both lower factors of ₂φ₁, the coefficient of the simultaneous-shift quotient, and the product D_n.",
+      "hypotheses": "The universal identity is interpreted with independent indeterminates and formal power series. This accounts for all needed nonvanishing from the definitions.",
+      "reviewer": "site-review-VoAXnvENKJaIxTdqGJR6KAIqeWF9Yw2FfcVU3sHAHQ4",
+      "scope": "This is the complete Conjecture 8.3 in arXiv v3. The adjacent Conjecture 8.4 and sharpness or positivity questions have different mathematical requirements.",
+      "source_statement": "At arXiv:2105.10096v3, §8, Conjecture 8.3, p. 22, Kim and Stanton write “Let” followed by \\sum_{n\\geq 0}\\gamma_{n}(a,b,c)z^{n}=\\frac{{}_{2}\\phi_{1}\\left(aq,bq;cq;q,z\\right)}{{}_{2}\\phi_{1}\\left(a,b;c;q,z\\right)}. and “Then” followed by \\frac{\\gamma_{n}(a,b,c)}{1-c}=\\frac{P_{n}(a,b,c)}{\\prod_{k=0}^{n}(1-cq^{k})^{\\left\\lfloor\\frac{n+1}{k+1}\\right\\rfloor}}, and “for some polynomial \\(P_{n}(a,b,c)\\) in \\(a,b,c,q\\) with integer coefficients.”"
+    },
+    "dependencies": "The source uses standard ₂φ₁ notation as stated in §1 and instantiated by DLMF 17.2.1 and 17.4.1. The frozen target uses Mathlib only. The separate solution references a fixed upstream module.",
+    "domains": "Indices n,r,k,j are natural numbers and the indeterminates generate ℤ[a,b,c,q]. Scalar arithmetic is in its fraction field K and series arithmetic is in K[[z]].",
+    "nonvacuity": "Every required scalar denominator is a product of nonzero polynomials in the independent indeterminates: 1−cq^j, 1−cq^(j+1) and 1−q^(j+1), with j≥0. The inverted power series has constant coefficient 1.",
+    "preparer": "site-publication-58409c523ee3010f5fe9ed2c9c1d06f32366b8dc",
+    "reviewer": "site-review-VoAXnvENKJaIxTdqGJR6KAIqeWF9Yw2FfcVU3sHAHQ4",
+    "source_sha256": "287ca63f081f4492c72f623d01c20c2fa736c90cf60be58cd999e52f72f84663",
+    "target_digest": "166eeaf6699842ad4ecae29765846fa66d6b80f4ff59084520e234b50e923599"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jang Soo Kim",
+      "Dennis Stanton"
+    ],
+    "locator": "arXiv:2105.10096v3, §8, Conjecture 8.3, p. 22",
+    "path": "README.md",
+    "prior_credit": "Jang Soo Kim and Dennis Stanton proposed the conjecture. TrureTuring’s KimStantonSimultaneousDenominator.result proves the denominator identity for every coefficient index in the formal fraction-field setting. The shared proof core credits Jonathan Conrad, Paula Muermann and Maryna Viazovska for the finite q-Pochhammer convention specialized from LeanPool.",
+    "revision": "58409c523ee3010f5fe9ed2c9c1d06f32366b8dc",
+    "sha256": "287ca63f081f4492c72f623d01c20c2fa736c90cf60be58cd999e52f72f84663"
+  },
+  "source_digest": "287ca63f081f4492c72f623d01c20c2fa736c90cf60be58cd999e52f72f84663",
+  "sources": {
+    "README.md": {
+      "sha256": "287ca63f081f4492c72f623d01c20c2fa736c90cf60be58cd999e52f72f84663"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet R := MvPolynomial (Fin 4) ℤ\nlet K := FractionRing R\nlet a : K := algebraMap R K (MvPolynomial.X 0)\nlet b : K := algebraMap R K (MvPolynomial.X 1)\nlet c : K := algebraMap R K (MvPolynomial.X 2)\nlet q : K := algebraMap R K (MvPolynomial.X 3)\nlet qShiftedFactorial (u v : K) (r : ℕ) : K :=\n  (Finset.range r).prod (fun j => 1 - u * v ^ j)\nlet F (A B C Q : K) : PowerSeries K :=\n  PowerSeries.mk (fun r : ℕ =>\n    qShiftedFactorial A Q r * qShiftedFactorial B Q r /\n      (qShiftedFactorial C Q r * qShiftedFactorial Q Q r))\nlet gamma (n : ℕ) : K :=\n  PowerSeries.coeff n (F (a * q) (b * q) (c * q) q * (F a b c q)⁻¹)\nlet D (n : ℕ) : K :=\n  (Finset.range (n + 1)).prod (fun k => (1 - c * q ^ k) ^ ((n + 1) / (k + 1)))\n∀ n : ℕ, ∃ P : R, gamma n / (1 - c) = algebraMap R K P / D n\n)\n",
+    "state": "preparing",
+    "target_digest": "166eeaf6699842ad4ecae29765846fa66d6b80f4ff59084520e234b50e923599"
+  },
+  "target_id": "proposition"
+}
